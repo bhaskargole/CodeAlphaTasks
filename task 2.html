@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculator</title>
+<!-- <link rel="stylesheet" href="style.css"> -->
+</head>
+<body>
+
+    <style>
+        *{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+background:#1f2937;
+}
+
+.calculator{
+background:#fff;
+padding:20px;
+border-radius:15px;
+box-shadow:0 0 15px rgba(0,0,0,.3);
+width:340px;
+}
+
+#display{
+width:100%;
+height:60px;
+font-size:28px;
+text-align:right;
+padding:10px;
+margin-bottom:15px;
+border:2px solid #ddd;
+border-radius:10px;
+}
+
+.buttons{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:10px;
+}
+
+button{
+height:60px;
+font-size:22px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+background:#4f46e5;
+color:#fff;
+transition:.3s;
+}
+
+button:hover{
+background:#3730a3;
+}
+
+button:last-child{
+grid-column:span 2;
+background:#16a34a;
+}
+
+button:last-child:hover{
+background:#15803d;
+}
+    </style>
+
+<div class="calculator">
+
+<input type="text" id="display" readonly>
+
+<div class="buttons">
+
+<button onclick="clearDisplay()">AC</button>
+<button onclick="deleteLast()">DEL</button>
+<button onclick="append('%')">%</button>
+<button onclick="append('/')">÷</button>
+
+<button onclick="append('7')">7</button>
+<button onclick="append('8')">8</button>
+<button onclick="append('9')">9</button>
+<button onclick="append('*')">×</button>
+
+<button onclick="append('4')">4</button>
+<button onclick="append('5')">5</button>
+<button onclick="append('6')">6</button>
+<button onclick="append('-')">−</button>
+
+<button onclick="append('1')">1</button>
+<button onclick="append('2')">2</button>
+<button onclick="append('3')">3</button>
+<button onclick="append('+')">+</button>
+
+<button onclick="append('0')">0</button>
+<button onclick="append('.')">.</button>
+<button onclick="calculate()">=</button>
+
+</div>
+
+</div>
+
+<script>
+    const display=document.getElementById("display");
+
+function append(value){
+display.value+=value;
+}
+
+function clearDisplay(){
+display.value="";
+}
+
+function deleteLast(){
+display.value=display.value.slice(0,-1);
+}
+
+function calculate(){
+try{
+display.value=eval(display.value);
+}
+catch{
+display.value="Error";
+}
+}
+
+document.addEventListener("keydown",function(e){
+
+if((e.key>='0'&&e.key<='9')||['+','-','*','/','.','%'].includes(e.key)){
+append(e.key);
+}
+
+if(e.key==="Enter"){
+calculate();
+}
+
+if(e.key==="Backspace"){
+deleteLast();
+}
+
+if(e.key==="Escape"){
+clearDisplay();
+}
+
+});
+</script>
+
+</body>
+</html>

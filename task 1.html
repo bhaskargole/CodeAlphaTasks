@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Image Gallery</title>
+</head>
+<body>
+<style>
+    body{
+font-family:Arial,sans-serif;
+background:#f5f5f5;
+text-align:center;
+margin:0;
+}
+
+h1{
+padding:20px;
+}
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:15px;
+padding:20px;
+}
+
+.gallery img{
+width:100%;
+height:250px;
+object-fit:cover;
+border-radius:10px;
+cursor:pointer;
+transition:.4s;
+}
+
+.gallery img:hover{
+transform:scale(1.05);
+box-shadow:0 5px 15px rgba(0,0,0,.4);
+}
+
+#lightbox{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.9);
+justify-content:center;
+align-items:center;
+}
+
+#lightbox img{
+max-width:80%;
+max-height:80%;
+border-radius:10px;
+}
+
+.close{
+position:absolute;
+top:20px;
+right:35px;
+font-size:40px;
+color:white;
+cursor:pointer;
+}
+
+.prev,.next{
+position:absolute;
+top:50%;
+transform:translateY(-50%);
+font-size:35px;
+padding:12px;
+background:rgba(255,255,255,.3);
+border:none;
+color:white;
+cursor:pointer;
+}
+
+.prev{
+left:20px;
+}
+
+.next{
+right:20px;
+}
+
+.prev:hover,.next:hover{
+background:white;
+color:black;
+}
+</style>
+<h1>Image Gallery</h1>
+
+<div class="gallery">
+    <img src="https://picsum.photos/id/1015/400/300" onclick="openLightbox(this.src)">
+    <img src="https://picsum.photos/id/1016/400/300" onclick="openLightbox(this.src)">
+    <img src="https://picsum.photos/id/1018/400/300" onclick="openLightbox(this.src)">
+    <img src="https://picsum.photos/id/1020/400/300" onclick="openLightbox(this.src)">
+    <img src="https://picsum.photos/id/1024/400/300" onclick="openLightbox(this.src)">
+    <img src="https://picsum.photos/id/1035/400/300" onclick="openLightbox(this.src)">
+</div>
+
+<div id="lightbox">
+    <span class="close" onclick="closeLightbox()">&times;</span>
+    <button class="prev" onclick="changeImage(-1)">&#10094;</button>
+    <img id="lightbox-img">
+    <button class="next" onclick="changeImage(1)">&#10095;</button>
+</div>
+
+<script>
+   const images=document.querySelectorAll(".gallery img");
+const lightbox=document.getElementById("lightbox");
+const lightboxImg=document.getElementById("lightbox-img");
+
+let current=0;
+
+function openLightbox(src){
+lightbox.style.display="flex";
+lightboxImg.src=src;
+
+images.forEach((img,index)=>{
+if(img.src===src){
+current=index;
+}
+});
+}
+
+function closeLightbox(){
+lightbox.style.display="none";
+}
+
+function changeImage(step){
+current+=step;
+
+if(current<0){
+current=images.length-1;
+}
+
+if(current>=images.length){
+current=0;
+}
+
+lightboxImg.src=images[current].src;
+}
+
+window.onclick=function(e){
+if(e.target==lightbox){
+closeLightbox();
+}
+}
+</script>
+
+</body>
+</html>
+
